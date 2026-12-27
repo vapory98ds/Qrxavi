@@ -10,50 +10,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #070b14;
-            --grid-line: rgba(148, 163, 184, 0.06);
-            --glow-1: rgba(0, 212, 255, 0.16);
-            --glow-2: rgba(124, 58, 237, 0.16);
-            --panel-bg: rgba(13, 19, 33, 0.86);
-            --panel-inner: rgba(18, 27, 46, 0.72);
-            --border: rgba(148, 163, 184, 0.14);
-            --border-strong: rgba(148, 163, 184, 0.28);
-            --surface: rgba(255, 255, 255, 0.04);
-            --surface-hover: rgba(255, 255, 255, 0.08);
-            --input-bg: rgba(6, 10, 20, 0.85);
-            --text: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent: #00d4ff;
-            --accent-2: #6366f1;
-            --accent-text: #04131a;
-            --shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
-        }
-
-        body.theme-emerald {
-            --glow-1: rgba(16, 185, 129, 0.18);
-            --glow-2: rgba(6, 182, 212, 0.15);
-            --accent: #10b981;
-            --accent-2: #06b6d4;
-            --accent-text: #03150e;
-        }
-
-        body.theme-violet {
-            --glow-1: rgba(168, 85, 247, 0.20);
-            --glow-2: rgba(236, 72, 153, 0.16);
-            --accent: #a855f7;
-            --accent-2: #ec4899;
-            --accent-text: #ffffff;
-        }
-
-        body.theme-gold {
-            --glow-1: rgba(251, 191, 36, 0.16);
-            --glow-2: rgba(249, 115, 22, 0.14);
-            --accent: #fbbf24;
-            --accent-2: #f97316;
-            --accent-text: #1c1002;
-        }
-
-        body.theme-light {
             --bg: #f1f5f9;
             --grid-line: rgba(15, 23, 42, 0.05);
             --glow-1: rgba(37, 99, 235, 0.10);
@@ -134,44 +90,14 @@
             fill: currentColor;
         }
 
-        .theme-switcher {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-
-        .theme-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 7px 12px;
+        .nav-badge {
+            padding: 6px 12px;
             border-radius: 999px;
             border: 1px solid var(--border);
             background: var(--panel-bg);
             color: var(--text-muted);
-            font-family: inherit;
             font-size: 0.76rem;
             font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .theme-pill:hover {
-            color: var(--text);
-            border-color: var(--accent);
-        }
-
-        .theme-pill.active {
-            background: linear-gradient(135deg, var(--accent), var(--accent-2));
-            color: var(--accent-text);
-            border-color: transparent;
-        }
-
-        .theme-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
         }
 
         /* Hero */
@@ -603,23 +529,7 @@
             <span>XAVI QR STUDIO</span>
         </div>
 
-        <div class="theme-switcher" role="group" aria-label="Estilos visuales">
-            <button type="button" class="theme-pill active" data-theme="cyber" onclick="changeTheme('cyber')">
-                <span class="theme-dot" style="background:#00d4ff"></span> Cyber
-            </button>
-            <button type="button" class="theme-pill" data-theme="emerald" onclick="changeTheme('emerald')">
-                <span class="theme-dot" style="background:#10b981"></span> Emerald
-            </button>
-            <button type="button" class="theme-pill" data-theme="violet" onclick="changeTheme('violet')">
-                <span class="theme-dot" style="background:#a855f7"></span> Violet
-            </button>
-            <button type="button" class="theme-pill" data-theme="gold" onclick="changeTheme('gold')">
-                <span class="theme-dot" style="background:#fbbf24"></span> Gold
-            </button>
-            <button type="button" class="theme-pill" data-theme="light" onclick="changeTheme('light')">
-                <span class="theme-dot" style="background:#2563eb"></span> Minimal
-            </button>
-        </div>
+        <div class="nav-badge">Minimal Edition • 2026</div>
     </header>
 
     <section class="hero">
@@ -742,15 +652,7 @@
         let currentMode = 'url';
         let currentQRColor = '#0f172a';
         let currentFrame = 'rounded';
-        let currentAccent = '#00d4ff';
-
-        const themeAccents = {
-            cyber: '#00d4ff',
-            emerald: '#10b981',
-            violet: '#a855f7',
-            gold: '#fbbf24',
-            light: '#2563eb'
-        };
+        const currentAccent = '#2563eb';
 
         function showError(msg) {
             const el = document.getElementById('errorMsg');
@@ -761,16 +663,6 @@
             }
             el.textContent = msg;
             el.style.display = 'block';
-        }
-
-        function changeTheme(theme) {
-            const body = document.getElementById('main-body');
-            body.className = theme === 'cyber' ? '' : 'theme-' + theme;
-            currentAccent = themeAccents[theme] || '#00d4ff';
-
-            document.querySelectorAll('.theme-pill').forEach((btn) => {
-                btn.classList.toggle('active', btn.dataset.theme === theme);
-            });
         }
 
         function selectMode(mode, prefix, btn) {
