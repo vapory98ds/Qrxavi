@@ -7,77 +7,70 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #070b12;
-            --bg-glow: radial-gradient(circle at 15% 15%, rgba(0, 255, 136, 0.14), transparent 45%),
-                       radial-gradient(circle at 85% 85%, rgba(0, 180, 255, 0.10), transparent 45%);
-            --card-bg: rgba(13, 19, 31, 0.88);
-            --card-border: rgba(255, 255, 255, 0.10);
+            --bg: #070b14;
+            --grid-line: rgba(148, 163, 184, 0.06);
+            --glow-1: rgba(0, 212, 255, 0.16);
+            --glow-2: rgba(124, 58, 237, 0.16);
+            --panel-bg: rgba(13, 19, 33, 0.86);
+            --panel-inner: rgba(18, 27, 46, 0.72);
+            --border: rgba(148, 163, 184, 0.14);
+            --border-strong: rgba(148, 163, 184, 0.28);
             --surface: rgba(255, 255, 255, 0.04);
-            --surface-hover: rgba(255, 255, 255, 0.09);
-            --input-bg: rgba(5, 8, 15, 0.75);
-            --text: #f1f5f9;
+            --surface-hover: rgba(255, 255, 255, 0.08);
+            --input-bg: rgba(6, 10, 20, 0.85);
+            --text: #f8fafc;
             --text-muted: #94a3b8;
-            --accent: #00e887;
-            --accent-2: #00b8ff;
-            --accent-text: #04130c;
-            --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+            --accent: #00d4ff;
+            --accent-2: #6366f1;
+            --accent-text: #04131a;
+            --shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
         }
 
-        /* Estilo 2: Midnight Violet */
+        body.theme-emerald {
+            --glow-1: rgba(16, 185, 129, 0.18);
+            --glow-2: rgba(6, 182, 212, 0.15);
+            --accent: #10b981;
+            --accent-2: #06b6d4;
+            --accent-text: #03150e;
+        }
+
         body.theme-violet {
-            --bg: #0b0714;
-            --bg-glow: radial-gradient(circle at 15% 15%, rgba(168, 85, 247, 0.22), transparent 45%),
-                       radial-gradient(circle at 85% 85%, rgba(236, 72, 153, 0.16), transparent 45%);
-            --card-bg: rgba(19, 13, 34, 0.90);
-            --card-border: rgba(192, 132, 252, 0.22);
+            --glow-1: rgba(168, 85, 247, 0.20);
+            --glow-2: rgba(236, 72, 153, 0.16);
             --accent: #a855f7;
             --accent-2: #ec4899;
             --accent-text: #ffffff;
         }
 
-        /* Estilo 3: Oceanic Pro */
-        body.theme-ocean {
-            --bg: #06131f;
-            --bg-glow: radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.20), transparent 45%),
-                       radial-gradient(circle at 85% 85%, rgba(20, 184, 166, 0.16), transparent 45%);
-            --card-bg: rgba(10, 25, 41, 0.90);
-            --card-border: rgba(56, 189, 248, 0.22);
-            --accent: #38bdf8;
-            --accent-2: #14b8a6;
-            --accent-text: #041421;
-        }
-
-        /* Estilo 4: Solar Gold */
         body.theme-gold {
-            --bg: #110d07;
-            --bg-glow: radial-gradient(circle at 15% 15%, rgba(251, 191, 36, 0.18), transparent 45%),
-                       radial-gradient(circle at 85% 85%, rgba(249, 115, 22, 0.14), transparent 45%);
-            --card-bg: rgba(24, 18, 10, 0.90);
-            --card-border: rgba(251, 191, 36, 0.24);
+            --glow-1: rgba(251, 191, 36, 0.16);
+            --glow-2: rgba(249, 115, 22, 0.14);
             --accent: #fbbf24;
             --accent-2: #f97316;
-            --accent-text: #1a1002;
+            --accent-text: #1c1002;
         }
 
-        /* Estilo 5: Minimal Light */
         body.theme-light {
             --bg: #f1f5f9;
-            --bg-glow: radial-gradient(circle at 15% 15%, rgba(37, 99, 235, 0.10), transparent 45%),
-                       radial-gradient(circle at 85% 85%, rgba(14, 165, 233, 0.10), transparent 45%);
-            --card-bg: rgba(255, 255, 255, 0.95);
-            --card-border: rgba(15, 23, 42, 0.10);
+            --grid-line: rgba(15, 23, 42, 0.05);
+            --glow-1: rgba(37, 99, 235, 0.10);
+            --glow-2: rgba(14, 165, 233, 0.10);
+            --panel-bg: rgba(255, 255, 255, 0.94);
+            --panel-inner: #f8fafc;
+            --border: rgba(15, 23, 42, 0.10);
+            --border-strong: rgba(15, 23, 42, 0.20);
             --surface: rgba(15, 23, 42, 0.04);
             --surface-hover: rgba(15, 23, 42, 0.08);
-            --input-bg: #f8fafc;
+            --input-bg: #ffffff;
             --text: #0f172a;
             --text-muted: #64748b;
             --accent: #2563eb;
             --accent-2: #0ea5e9;
             --accent-text: #ffffff;
-            --shadow: 0 20px 50px rgba(15, 23, 42, 0.10);
+            --shadow: 0 24px 60px rgba(15, 23, 42, 0.10);
         }
 
         * {
@@ -89,264 +82,342 @@
             margin: 0;
             min-height: 100vh;
             background-color: var(--bg);
-            background-image: var(--bg-glow);
+            background-image:
+                radial-gradient(circle at 18% 20%, var(--glow-1), transparent 42%),
+                radial-gradient(circle at 82% 75%, var(--glow-2), transparent 45%),
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
             color: var(--text);
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 20px 14px 36px;
             transition: background-color 0.3s ease, color 0.3s ease;
         }
 
-        .studio-shell {
+        /* Navbar superior (sin login) */
+        .navbar {
             width: 100%;
-            max-width: 560px;
+            max-width: 1100px;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
         }
 
-        /* Selector de estilos */
-        .theme-bar {
+        .brand {
             display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: var(--accent-text);
+            display: grid;
+            place-items: center;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+        }
+
+        .brand-icon svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        .theme-switcher {
+            display: flex;
+            align-items: center;
+            gap: 6px;
             flex-wrap: wrap;
-            gap: 8px;
-            justify-content: center;
-            margin-bottom: 16px;
         }
 
         .theme-pill {
             display: inline-flex;
             align-items: center;
-            gap: 7px;
-            padding: 8px 13px;
+            gap: 6px;
+            padding: 7px 12px;
             border-radius: 999px;
-            border: 1px solid var(--card-border);
-            background: var(--card-bg);
+            border: 1px solid var(--border);
+            background: var(--panel-bg);
             color: var(--text-muted);
             font-family: inherit;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.2s ease;
-            backdrop-filter: blur(10px);
         }
 
         .theme-pill:hover {
             color: var(--text);
             border-color: var(--accent);
-            transform: translateY(-1px);
         }
 
         .theme-pill.active {
             background: linear-gradient(135deg, var(--accent), var(--accent-2));
             color: var(--accent-text);
             border-color: transparent;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
         }
 
         .theme-dot {
-            width: 9px;
-            height: 9px;
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
-            display: inline-block;
         }
 
-        /* Tarjeta principal */
-        .container {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 22px;
-            padding: 26px 22px;
-            box-shadow: var(--shadow);
-            backdrop-filter: blur(16px);
-        }
-
-        .header {
+        /* Hero */
+        .hero {
             text-align: center;
-            margin-bottom: 22px;
+            max-width: 720px;
+            padding: 16px 20px 28px;
         }
 
-        .badge {
-            display: inline-block;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 1.4px;
-            padding: 4px 10px;
-            border-radius: 999px;
-            background: var(--surface);
-            border: 1px solid var(--card-border);
-            color: var(--accent);
-            margin-bottom: 10px;
-        }
-
-        h1 {
+        .hero h1 {
             margin: 0;
-            font-size: clamp(1.45rem, 4.5vw, 1.95rem);
-            font-weight: 700;
-            letter-spacing: -0.02em;
+            font-size: clamp(1.85rem, 4.5vw, 3rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.12;
         }
 
-        .subtitle {
-            margin: 6px 0 0;
-            font-size: 0.85rem;
+        .hero p {
+            margin: 12px auto 0;
+            max-width: 560px;
             color: var(--text-muted);
+            font-size: clamp(0.92rem, 2vw, 1.05rem);
+            line-height: 1.55;
         }
 
-        .section-label {
-            font-size: 0.74rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            margin: 18px 0 10px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+        /* Studio Split Panel */
+        .studio-wrapper {
+            width: 100%;
+            max-width: 1040px;
+            padding: 0 16px 40px;
         }
 
-        /* Botones rápidos de plataformas */
-        .quick-grid {
+        .studio-card {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
+            grid-template-columns: 1.12fr 0.88fr;
+            background: var(--panel-bg);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(18px);
+            overflow: hidden;
+            position: relative;
         }
 
-        .quick-btn {
+        .controls-pane {
+            padding: 28px;
+            border-right: 1px solid var(--border);
+        }
+
+        .preview-pane {
+            padding: 28px;
+            background: var(--panel-inner);
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 8px;
-            padding: 11px 10px;
-            border-radius: 12px;
-            border: 1px solid var(--card-border);
-            background: var(--surface);
-            color: var(--text);
-            font-family: inherit;
-            font-size: 0.82rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
+            gap: 18px;
         }
 
-        .quick-btn svg {
+        .block-title {
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin: 0 0 10px;
+        }
+
+        /* Selector de tipo / app */
+        .type-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .type-tile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 11px 6px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .type-tile svg {
             width: 18px;
             height: 18px;
             fill: currentColor;
-            flex-shrink: 0;
         }
 
-        .quick-btn:hover {
+        .type-tile:hover {
+            color: var(--text);
             background: var(--surface-hover);
-            border-color: var(--accent);
-            transform: translateY(-2px);
+            border-color: var(--border-strong);
         }
 
-        .quick-btn:active {
-            transform: translateY(0);
+        .type-tile.active {
+            color: var(--accent);
+            border-color: var(--accent);
+            background: rgba(0, 212, 255, 0.08);
+            box-shadow: inset 0 0 0 1px var(--accent);
         }
 
         /* Inputs */
-        .input-group {
+        .field-stack {
             display: flex;
             flex-direction: column;
             gap: 10px;
+            margin-bottom: 18px;
         }
 
-        .input-row {
+        .field-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
         }
 
-        input[type="text"] {
+        input[type="text"],
+        input[type="password"] {
             width: 100%;
-            padding: 13px 15px;
-            border-radius: 12px;
-            border: 1px solid var(--card-border);
+            padding: 12px 14px;
+            border-radius: 11px;
+            border: 1px solid var(--border);
             background: var(--input-bg);
             color: var(--text);
             font-family: inherit;
-            font-size: 0.96rem;
+            font-size: 0.92rem;
             outline: none;
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
-        input[type="text"]::placeholder {
+        input::placeholder {
             color: var(--text-muted);
-            opacity: 0.75;
+            opacity: 0.7;
         }
 
-        input[type="text"]:focus {
+        input:focus {
             border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(125, 125, 125, 0.15);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.16);
         }
 
-        /* Selector de color del QR */
-        .qr-color-row {
+        /* Opciones de diseño del QR */
+        .customize-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .color-row {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            padding: 10px 14px;
-            border-radius: 12px;
-            background: var(--surface);
-            border: 1px solid var(--card-border);
-            margin-top: 2px;
-        }
-
-        .qr-color-label {
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: var(--text-muted);
-        }
-
-        .color-swatches {
-            display: flex;
             gap: 8px;
-            align-items: center;
+            flex-wrap: wrap;
         }
 
         .swatch {
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
             border: 2px solid transparent;
             cursor: pointer;
+            padding: 0;
             transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+
+        .swatch:hover { transform: scale(1.08); }
+        .swatch.active {
+            border-color: var(--text);
+            transform: scale(1.1);
+        }
+
+        .color-picker-wrap {
+            position: relative;
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-strong);
+            background: conic-gradient(red, yellow, lime, aqua, blue, magenta, red);
+            cursor: pointer;
+        }
+
+        .color-picker-wrap input[type="color"] {
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            border: none;
             padding: 0;
         }
 
-        .swatch:hover { transform: scale(1.12); }
-        .swatch.active {
-            border-color: var(--text);
-            transform: scale(1.15);
+        .frame-row {
+            display: flex;
+            gap: 8px;
         }
 
-        /* Botón principal */
-        .primary-btn {
+        .frame-btn {
+            flex: 1;
+            padding: 8px 6px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.74rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .frame-btn:hover { color: var(--text); }
+        .frame-btn.active {
+            color: var(--accent);
+            border-color: var(--accent);
+            background: var(--surface-hover);
+        }
+
+        .generate-btn {
             width: 100%;
-            margin-top: 12px;
-            padding: 14px 18px;
+            padding: 13px 18px;
             border: none;
             border-radius: 12px;
             background: linear-gradient(135deg, var(--accent), var(--accent-2));
             color: var(--accent-text);
             font-family: inherit;
-            font-size: 0.95rem;
+            font-size: 0.94rem;
             font-weight: 700;
-            letter-spacing: 0.03em;
             cursor: pointer;
-            transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+            transition: transform 0.18s ease, filter 0.18s ease;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
         }
 
-        .primary-btn:hover {
+        .generate-btn:hover {
             filter: brightness(1.08);
             transform: translateY(-1px);
-        }
-
-        .primary-btn:active {
-            transform: translateY(0);
         }
 
         .error-msg {
@@ -357,44 +428,46 @@
             background: rgba(239, 68, 68, 0.14);
             border: 1px solid rgba(239, 68, 68, 0.4);
             color: #f87171;
-            font-size: 0.83rem;
+            font-size: 0.82rem;
             font-weight: 500;
         }
 
-        /* Vista previa del QR */
-        .qr-preview-area {
-            display: none;
-            margin-top: 22px;
+        /* Tarjeta de vista previa QR */
+        .qr-stage {
+            display: flex;
             flex-direction: column;
             align-items: center;
-        }
-
-        .qr-preview-area.visible {
-            display: flex;
+            width: 100%;
         }
 
         #qr-card {
             background: #ffffff;
             color: #0f172a;
-            padding: 22px;
-            border-radius: 18px;
-            border: 2px solid var(--accent);
-            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
-            width: 100%;
-            max-width: 310px;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 0 40px rgba(0, 212, 255, 0.18), 0 18px 36px rgba(0, 0, 0, 0.32);
+            transition: border-radius 0.2s ease, border 0.2s ease;
             text-align: center;
+            max-width: 284px;
+            width: 100%;
+        }
+
+        #qr-card.frame-square { border-radius: 6px; }
+        #qr-card.frame-rounded { border-radius: 22px; }
+        #qr-card.frame-accent {
+            border-radius: 22px;
+            border: 3px solid var(--accent);
         }
 
         #qrcode {
             display: flex;
             justify-content: center;
             align-items: center;
-            background: #ffffff;
-            padding: 6px;
-            border-radius: 10px;
+            min-height: 220px;
         }
 
-        #qrcode canvas, #qrcode img {
+        #qrcode canvas,
+        #qrcode img {
             max-width: 100%;
             height: auto !important;
             display: block;
@@ -407,97 +480,138 @@
             display: none;
         }
 
-        .qr-card-meta.has-content {
-            display: block;
-        }
+        .qr-card-meta.has-content { display: block; }
 
         .qr-card-title {
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             font-weight: 700;
             color: #0f172a;
             word-break: break-word;
         }
 
         .qr-card-notes {
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             color: #475569;
-            margin-top: 4px;
+            margin-top: 3px;
             word-break: break-word;
         }
 
-        .qr-card-tag {
-            display: inline-block;
-            margin-top: 6px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.68rem;
-            font-weight: 700;
-            padding: 3px 8px;
+        .live-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 14px;
+            padding: 5px 12px;
             border-radius: 999px;
-            background: #f1f5f9;
-            color: #334155;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 600;
         }
 
-        .action-row {
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 8px var(--accent);
+        }
+
+        .download-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
             width: 100%;
-            margin-top: 14px;
+            max-width: 300px;
         }
 
-        .secondary-btn {
-            padding: 12px 14px;
-            border-radius: 12px;
-            border: 1px solid var(--card-border);
-            background: var(--surface);
-            color: var(--text);
+        .dl-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 11px 14px;
+            border-radius: 11px;
             font-family: inherit;
             font-size: 0.84rem;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.18s ease;
         }
 
-        .secondary-btn:hover {
+        .dl-btn.primary {
+            border: none;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: var(--accent-text);
+        }
+
+        .dl-btn.primary:hover { filter: brightness(1.08); }
+
+        .dl-btn.secondary {
+            border: 1px solid var(--border-strong);
+            background: var(--surface);
+            color: var(--text);
+        }
+
+        .dl-btn.secondary:hover {
             background: var(--surface-hover);
             border-color: var(--accent);
         }
 
-        .secondary-btn.dl {
-            border-color: var(--accent);
-            color: var(--accent);
-        }
-
         .footer {
-            margin-top: 22px;
+            margin-top: auto;
+            padding: 16px 20px 28px;
             text-align: center;
-            font-size: 0.75rem;
+            font-size: 0.76rem;
             color: var(--text-muted);
-            line-height: 1.6;
         }
 
-        @media (max-width: 460px) {
-            .quick-grid {
+        @media (max-width: 860px) {
+            .studio-card {
+                grid-template-columns: 1fr;
+            }
+            .controls-pane {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+        }
+
+        @media (max-width: 520px) {
+            .type-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
-            .input-row, .action-row {
+            .field-row,
+            .customize-grid,
+            .download-row {
                 grid-template-columns: 1fr;
+            }
+            .controls-pane,
+            .preview-pane {
+                padding: 20px;
             }
         }
     </style>
 </head>
 <body id="main-body">
 
-    <div class="studio-shell">
-        <div class="theme-bar" role="group" aria-label="Estilos de página">
+    <header class="navbar">
+        <div class="brand">
+            <div class="brand-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm10-2h2v2h-2v-2zm4 0h2v2h-2v-2zm-4 4h2v2h-2v-2zm2-2h2v2h-2v-2zm2 2h2v4h-4v-2h2v-2zm-4 2h2v2h-2v-2z"/></svg>
+            </div>
+            <span>XAVI QR STUDIO</span>
+        </div>
+
+        <div class="theme-switcher" role="group" aria-label="Estilos visuales">
             <button type="button" class="theme-pill active" data-theme="cyber" onclick="changeTheme('cyber')">
-                <span class="theme-dot" style="background:#00e887"></span> Cyber
+                <span class="theme-dot" style="background:#00d4ff"></span> Cyber
+            </button>
+            <button type="button" class="theme-pill" data-theme="emerald" onclick="changeTheme('emerald')">
+                <span class="theme-dot" style="background:#10b981"></span> Emerald
             </button>
             <button type="button" class="theme-pill" data-theme="violet" onclick="changeTheme('violet')">
                 <span class="theme-dot" style="background:#a855f7"></span> Violet
-            </button>
-            <button type="button" class="theme-pill" data-theme="ocean" onclick="changeTheme('ocean')">
-                <span class="theme-dot" style="background:#38bdf8"></span> Ocean
             </button>
             <button type="button" class="theme-pill" data-theme="gold" onclick="changeTheme('gold')">
                 <span class="theme-dot" style="background:#fbbf24"></span> Gold
@@ -506,98 +620,134 @@
                 <span class="theme-dot" style="background:#2563eb"></span> Minimal
             </button>
         </div>
+    </header>
 
-        <main class="container">
-            <div class="header">
-                <div class="badge">XAVI QR STUDIO • V3.0</div>
-                <h1>Generador QR Pro</h1>
-                <p class="subtitle">Convierte cualquier enlace o texto en un código QR listo para descargar</p>
-            </div>
+    <section class="hero">
+        <h1>Genera y Personaliza Códigos QR al Instante</h1>
+        <p>Crea códigos QR de alta resolución para sitios web, redes sociales, Wi-Fi o texto libre. Sin registros ni límites.</p>
+    </section>
 
-            <div class="section-label">Accesos rápidos</div>
-            <div class="quick-grid">
-                <button type="button" class="quick-btn" onclick="setPrefix('https://youtube.com/')">
-                    <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                    YouTube
-                </button>
-                <button type="button" class="quick-btn" onclick="setPrefix('https://open.spotify.com/')">
-                    <svg viewBox="0 0 24 24"><path d="M12 0C5.371 0 0 5.371 0 12s5.371 12 12 12 12-5.371 12-12S18.629 0 12 0zm5.503 17.305c-.215.353-.674.464-1.024.25-2.848-1.741-6.433-2.134-10.655-1.168-.403.093-.811-.157-.905-.561-.093-.404.157-.811.561-.905 4.624-1.057 8.583-.604 11.773 1.346.35.214.46.674.25 1.038zm1.472-3.26c-.27.44-.848.577-1.288.307-3.26-2-8.23-2.585-12.085-1.414-.495.15-1.022-.128-1.173-.623-.15-.495.128-1.022.623-1.173 4.407-1.338 9.889-.684 13.617 1.604.44.27.577.848.306 1.29zm.126-3.413c-3.91-2.321-10.363-2.535-14.127-1.393-.6.182-1.235-.158-1.417-.758-.182-.6.158-1.235.758-1.417 4.312-1.31 11.44-1.054 15.94 1.618.54.32.718 1.018.398 1.558-.32.54-1.018.718-1.552.392z"/></svg>
-                    Spotify
-                </button>
-                <button type="button" class="quick-btn" onclick="setPrefix('https://instagram.com/')">
-                    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                    Instagram
-                </button>
-                <button type="button" class="quick-btn" onclick="setPrefix('https://wa.me/')">
-                    <svg viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969s-4.453-10-9.969-10zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-.984-.328-1.703-.641-2.984-1.297-4.938-4.313-5.094-4.516-.141-.203-1.219-1.625-1.219-3.094s.766-2.188 1.047-2.484c.266-.297.594-.375.797-.375h.578c.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.094.203-.156.328-.313.5-.156.172-.328.391-.469.531-.156.156-.313.328-.141.641.188.313.813 1.344 1.75 2.172 1.203 1.078 2.219 1.406 2.531 1.563.313.156.5.125.688-.078.188-.203.781-.906.984-1.219.203-.313.422-.266.703-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/></svg>
-                    WhatsApp
-                </button>
-                <button type="button" class="quick-btn" onclick="setPrefix('https://tiktok.com/@')">
-                    <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.87a8.28 8.28 0 0 0 4.76 1.5V6.92a4.84 4.84 0 0 1-1-.23z"/></svg>
-                    TikTok
-                </button>
-                <button type="button" class="quick-btn" onclick="setPrefix('https://')">
-                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
-                    Sitio Web
-                </button>
-            </div>
-
-            <div class="section-label">Datos del código QR</div>
-            <div class="input-group">
-                <input type="text" id="urlInput" placeholder="Pega cualquier enlace o texto aquí (ej. https://...)">
-                <div class="input-row">
-                    <input type="text" id="labelInput" placeholder="Título o etiqueta (opcional)">
-                    <input type="text" id="versionInput" placeholder="Versión / Tag (opcional)">
+    <main class="studio-wrapper">
+        <div class="studio-card">
+            <!-- Panel Izquierdo: Controles -->
+            <div class="controls-pane">
+                <p class="block-title">Tipo de código QR</p>
+                <div class="type-grid">
+                    <button type="button" class="type-tile active" data-mode="url" onclick="selectMode('url', 'https://', this)">
+                        <svg viewBox="0 0 24 24"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg>
+                        URL
+                    </button>
+                    <button type="button" class="type-tile" data-mode="wifi" onclick="selectMode('wifi', '', this)">
+                        <svg viewBox="0 0 24 24"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+                        Wi-Fi
+                    </button>
+                    <button type="button" class="type-tile" data-mode="youtube" onclick="selectMode('url', 'https://youtube.com/', this)">
+                        <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        YouTube
+                    </button>
+                    <button type="button" class="type-tile" data-mode="spotify" onclick="selectMode('url', 'https://open.spotify.com/', this)">
+                        <svg viewBox="0 0 24 24"><path d="M12 0C5.371 0 0 5.371 0 12s5.371 12 12 12 12-5.371 12-12S18.629 0 12 0zm5.503 17.305c-.215.353-.674.464-1.024.25-2.848-1.741-6.433-2.134-10.655-1.168-.403.093-.811-.157-.905-.561-.093-.404.157-.811.561-.905 4.624-1.057 8.583-.604 11.773 1.346.35.214.46.674.25 1.038zm1.472-3.26c-.27.44-.848.577-1.288.307-3.26-2-8.23-2.585-12.085-1.414-.495.15-1.022-.128-1.173-.623-.15-.495.128-1.022.623-1.173 4.407-1.338 9.889-.684 13.617 1.604.44.27.577.848.306 1.29zm.126-3.413c-3.91-2.321-10.363-2.535-14.127-1.393-.6.182-1.235-.158-1.417-.758-.182-.6.158-1.235.758-1.417 4.312-1.31 11.44-1.054 15.94 1.618.54.32.718 1.018.398 1.558-.32.54-1.018.718-1.552.392z"/></svg>
+                        Spotify
+                    </button>
+                    <button type="button" class="type-tile" data-mode="instagram" onclick="selectMode('url', 'https://instagram.com/', this)">
+                        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        Instagram
+                    </button>
+                    <button type="button" class="type-tile" data-mode="whatsapp" onclick="selectMode('url', 'https://wa.me/', this)">
+                        <svg viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969s-4.453-10-9.969-10zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-.984-.328-1.703-.641-2.984-1.297-4.938-4.313-5.094-4.516-.141-.203-1.219-1.625-1.219-3.094s.766-2.188 1.047-2.484c.266-.297.594-.375.797-.375h.578c.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.094.203-.156.328-.313.5-.156.172-.328.391-.469.531-.156.156-.313.328-.141.641.188.313.813 1.344 1.75 2.172 1.203 1.078 2.219 1.406 2.531 1.563.313.156.5.125.688-.078.188-.203.781-.906.984-1.219.203-.313.422-.266.703-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/></svg>
+                        WhatsApp
+                    </button>
+                    <button type="button" class="type-tile" data-mode="tiktok" onclick="selectMode('url', 'https://tiktok.com/@', this)">
+                        <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.87a8.28 8.28 0 0 0 4.76 1.5V6.92a4.84 4.84 0 0 1-1-.23z"/></svg>
+                        TikTok
+                    </button>
+                    <button type="button" class="type-tile" data-mode="text" onclick="selectMode('text', '', this)">
+                        <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                        Texto
+                    </button>
                 </div>
-                <input type="text" id="notesInput" placeholder="Descripción o comentario adicional (opcional)">
 
-                <div class="qr-color-row">
-                    <span class="qr-color-label">Color del código QR:</span>
-                    <div class="color-swatches" role="group" aria-label="Color del código QR">
-                        <button type="button" class="swatch active" data-color="#0f172a" style="background:#0f172a" title="Negro clásico" onclick="setQRColor('#0f172a', this)"></button>
-                        <button type="button" class="swatch" data-color="#1d4ed8" style="background:#1d4ed8" title="Azul" onclick="setQRColor('#1d4ed8', this)"></button>
-                        <button type="button" class="swatch" data-color="#047857" style="background:#047857" title="Esmeralda" onclick="setQRColor('#047857', this)"></button>
-                        <button type="button" class="swatch" data-color="#7c3aed" style="background:#7c3aed" title="Violeta" onclick="setQRColor('#7c3aed', this)"></button>
-                        <button type="button" class="swatch" data-color="#be123c" style="background:#be123c" title="Carmesí" onclick="setQRColor('#be123c', this)"></button>
+                <p class="block-title">Contenido</p>
+                <div class="field-stack">
+                    <div id="urlFieldWrap">
+                        <input type="text" id="urlInput" value="https://vapory98ds.github.io/Qrxavi/" placeholder="Pega cualquier enlace o texto aquí (ej. https://...)">
                     </div>
-                </div>
-            </div>
-
-            <button type="button" class="primary-btn" onclick="generateQR()">Generar Código QR</button>
-            <div id="errorMsg" class="error-msg"></div>
-
-            <div id="qrPreviewArea" class="qr-preview-area">
-                <div id="qr-card">
-                    <div id="qrcode"></div>
-                    <div id="qrMeta" class="qr-card-meta">
-                        <div id="qrMetaLabel" class="qr-card-title"></div>
-                        <div id="qrMetaNotes" class="qr-card-notes"></div>
-                        <span id="qrMetaVersion" class="qr-card-tag" style="display:none"></span>
+                    <div id="wifiFieldsWrap" class="field-row" style="display:none;">
+                        <input type="text" id="wifiSsid" placeholder="Nombre de red Wi-Fi (SSID)">
+                        <input type="text" id="wifiPass" placeholder="Contraseña Wi-Fi">
+                    </div>
+                    <div class="field-row">
+                        <input type="text" id="labelInput" placeholder="Título debajo del QR (opcional)">
+                        <input type="text" id="notesInput" placeholder="Subtítulo o nota (opcional)">
                     </div>
                 </div>
 
-                <div class="action-row">
-                    <button type="button" id="downloadBtn" class="secondary-btn dl" onclick="downloadQR()">Descargar PNG</button>
-                    <button type="button" class="secondary-btn" onclick="clearAll()">Limpiar</button>
+                <div class="customize-grid">
+                    <div>
+                        <p class="block-title">Color del QR</p>
+                        <div class="color-row">
+                            <button type="button" class="swatch active" style="background:#0f172a" title="Negro clásico" onclick="setQRColor('#0f172a', this)"></button>
+                            <button type="button" class="swatch" style="background:#0284c7" title="Azul" onclick="setQRColor('#0284c7', this)"></button>
+                            <button type="button" class="swatch" style="background:#7c3aed" title="Violeta" onclick="setQRColor('#7c3aed', this)"></button>
+                            <button type="button" class="swatch" style="background:#059669" title="Esmeralda" onclick="setQRColor('#059669', this)"></button>
+                            <label class="color-picker-wrap" title="Color personalizado">
+                                <input type="color" id="customColor" value="#0f172a" oninput="setQRColor(this.value, this.parentElement)">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="block-title">Marco de tarjeta</p>
+                        <div class="frame-row">
+                            <button type="button" class="frame-btn active" onclick="setFrame('rounded', this)">Suave</button>
+                            <button type="button" class="frame-btn" onclick="setFrame('square', this)">Recto</button>
+                            <button type="button" class="frame-btn" onclick="setFrame('accent', this)">Borde</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="generate-btn" onclick="generateQR()">Generar Código QR</button>
+                <div id="errorMsg" class="error-msg"></div>
+            </div>
+
+            <!-- Panel Derecho: Vista previa en vivo -->
+            <div class="preview-pane">
+                <div class="qr-stage">
+                    <div id="qr-card" class="frame-rounded">
+                        <div id="qrcode"></div>
+                        <div id="qrMeta" class="qr-card-meta">
+                            <div id="qrMetaLabel" class="qr-card-title"></div>
+                            <div id="qrMetaNotes" class="qr-card-notes"></div>
+                        </div>
+                    </div>
+                    <div class="live-pill">
+                        <span class="live-dot"></span>
+                        Vista previa en vivo
+                    </div>
+                </div>
+
+                <div class="download-row">
+                    <button type="button" class="dl-btn primary" onclick="downloadPNG()">Descargar PNG</button>
+                    <button type="button" class="dl-btn secondary" onclick="clearAll()">Limpiar</button>
                 </div>
             </div>
-        </main>
+        </div>
+    </main>
 
-        <footer class="footer">
-            XAVI SONTAY • QR STUDIO 2026<br>
-            <span id="currentDateTime"></span>
-        </footer>
-    </div>
+    <footer class="footer">
+        XAVI QR STUDIO • 2026
+    </footer>
 
     <script>
+        let currentMode = 'url';
         let currentQRColor = '#0f172a';
-        let currentThemeColor = '#00e887';
-        let lastGeneratedText = '';
+        let currentFrame = 'rounded';
+        let currentAccent = '#00d4ff';
 
         const themeAccents = {
-            cyber: '#00e887',
+            cyber: '#00d4ff',
+            emerald: '#10b981',
             violet: '#a855f7',
-            ocean: '#38bdf8',
             gold: '#fbbf24',
             light: '#2563eb'
         };
@@ -616,50 +766,76 @@
         function changeTheme(theme) {
             const body = document.getElementById('main-body');
             body.className = theme === 'cyber' ? '' : 'theme-' + theme;
-            currentThemeColor = themeAccents[theme] || '#00e887';
+            currentAccent = themeAccents[theme] || '#00d4ff';
 
             document.querySelectorAll('.theme-pill').forEach((btn) => {
                 btn.classList.toggle('active', btn.dataset.theme === theme);
             });
         }
 
-        function setPrefix(prefix) {
-            const input = document.getElementById('urlInput');
-            input.value = prefix;
-            input.focus();
+        function selectMode(mode, prefix, btn) {
+            currentMode = mode;
+            document.querySelectorAll('.type-tile').forEach((t) => t.classList.remove('active'));
+            btn.classList.add('active');
+
+            const urlWrap = document.getElementById('urlFieldWrap');
+            const wifiWrap = document.getElementById('wifiFieldsWrap');
+            const urlInput = document.getElementById('urlInput');
+
+            if (mode === 'wifi') {
+                urlWrap.style.display = 'none';
+                wifiWrap.style.display = 'grid';
+                document.getElementById('wifiSsid').focus();
+            } else {
+                wifiWrap.style.display = 'none';
+                urlWrap.style.display = 'block';
+                if (prefix) {
+                    urlInput.value = prefix;
+                } else if (mode === 'text' && urlInput.value.startsWith('https://')) {
+                    urlInput.value = '';
+                }
+                urlInput.placeholder = mode === 'text'
+                    ? 'Escribe cualquier texto, mensaje o nota...'
+                    : 'Pega cualquier enlace aquí (ej. https://...)';
+                urlInput.focus();
+            }
             showError('');
         }
 
         function setQRColor(hex, el) {
             currentQRColor = hex;
-            document.querySelectorAll('.swatch').forEach((s) => s.classList.remove('active'));
+            document.querySelectorAll('.swatch, .color-picker-wrap').forEach((s) => s.classList.remove('active'));
             el.classList.add('active');
-            if (lastGeneratedText) {
-                generateQR();
-            }
+            generateQR(true);
+        }
+
+        function setFrame(frame, btn) {
+            currentFrame = frame;
+            document.querySelectorAll('.frame-btn').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const card = document.getElementById('qr-card');
+            card.className = 'frame-' + frame;
         }
 
         function updateQRMeta() {
             const label = document.getElementById('labelInput').value.trim();
             const notes = document.getElementById('notesInput').value.trim();
-            const version = document.getElementById('versionInput').value.trim();
 
             const metaBox = document.getElementById('qrMeta');
-            const labelEl = document.getElementById('qrMetaLabel');
-            const notesEl = document.getElementById('qrMetaNotes');
-            const versionEl = document.getElementById('qrMetaVersion');
+            document.getElementById('qrMetaLabel').textContent = label;
+            document.getElementById('qrMetaNotes').textContent = notes;
+            metaBox.classList.toggle('has-content', Boolean(label || notes));
+        }
 
-            labelEl.textContent = label;
-            notesEl.textContent = notes;
-
-            if (version) {
-                versionEl.textContent = version;
-                versionEl.style.display = 'inline-block';
-            } else {
-                versionEl.style.display = 'none';
+        function getPayloadText() {
+            if (currentMode === 'wifi') {
+                const ssid = document.getElementById('wifiSsid').value.trim();
+                const pass = document.getElementById('wifiPass').value.trim();
+                if (!ssid) return '';
+                return `WIFI:T:${pass ? 'WPA' : 'nopass'};S:${ssid};P:${pass};;`;
             }
-
-            metaBox.classList.toggle('has-content', Boolean(label || notes || version));
+            return document.getElementById('urlInput').value.trim();
         }
 
         function createQRWithFallback(container, text) {
@@ -669,46 +845,46 @@
                     container.innerHTML = '';
                     new QRCode(container, {
                         text: text,
-                        width: 240,
-                        height: 240,
+                        width: 220,
+                        height: 220,
                         colorDark: currentQRColor,
                         colorLight: '#ffffff',
                         correctLevel: level
                     });
                     return true;
                 } catch (e) {
-                    // Si el enlace es muy largo para nivel H, intenta M o L
+                    // Reintenta con menor nivel de corrección para URLs muy largas
                 }
             }
             return false;
         }
 
-        function generateQR() {
-            const rawText = document.getElementById('urlInput').value.trim();
+        function generateQR(silent = false) {
+            const payload = getPayloadText();
             const container = document.getElementById('qrcode');
-            const preview = document.getElementById('qrPreviewArea');
 
-            if (!rawText) {
-                showError('Ingresa un enlace o texto para generar el código QR.');
-                document.getElementById('urlInput').focus();
+            if (!payload) {
+                if (!silent) {
+                    showError(currentMode === 'wifi'
+                        ? 'Ingresa el nombre de la red Wi-Fi (SSID).'
+                        : 'Ingresa un enlace o texto para generar el código QR.');
+                }
                 return;
             }
 
             if (typeof QRCode === 'undefined') {
-                showError('No se pudo cargar el generador QR. Verifica tu conexión a internet.');
+                showError('No se pudo cargar la librería QR. Revisa tu conexión.');
                 return;
             }
 
-            const ok = createQRWithFallback(container, rawText);
+            const ok = createQRWithFallback(container, payload);
             if (!ok) {
-                showError('El texto es demasiado largo para codificarlo en un código QR.');
+                showError('El contenido es demasiado largo para un código QR.');
                 return;
             }
 
-            lastGeneratedText = rawText;
             showError('');
             updateQRMeta();
-            preview.classList.add('visible');
         }
 
         function wrapCanvasLines(ctx, text, maxWidth) {
@@ -728,7 +904,7 @@
             return lines;
         }
 
-        function downloadQR() {
+        function downloadPNG() {
             const sourceCanvas = document.querySelector('#qrcode canvas');
             const sourceImg = document.querySelector('#qrcode img');
             if (!sourceCanvas && !sourceImg) {
@@ -738,27 +914,21 @@
 
             const label = document.getElementById('labelInput').value.trim();
             const notes = document.getElementById('notesInput').value.trim();
-            const version = document.getElementById('versionInput').value.trim();
 
             const padding = 56;
             const qrSize = 520;
             const cardWidth = qrSize + padding * 2;
 
-            // Medir altura extra para textos
-            const measureCanvas = document.createElement('canvas');
-            const mCtx = measureCanvas.getContext('2d');
-            mCtx.font = 'bold 28px Inter, Arial, sans-serif';
-            const labelLines = label ? wrapCanvasLines(mCtx, label, qrSize) : [];
-            mCtx.font = '21px Inter, Arial, sans-serif';
-            const notesLines = notes ? wrapCanvasLines(mCtx, notes, qrSize) : [];
+            const measure = document.createElement('canvas').getContext('2d');
+            measure.font = 'bold 28px Inter, Arial, sans-serif';
+            const labelLines = label ? wrapCanvasLines(measure, label, qrSize) : [];
+            measure.font = '21px Inter, Arial, sans-serif';
+            const notesLines = notes ? wrapCanvasLines(measure, notes, qrSize) : [];
 
-            const hasMeta = labelLines.length > 0 || notesLines.length > 0 || Boolean(version);
+            const hasMeta = labelLines.length > 0 || notesLines.length > 0;
             let extraHeight = 0;
             if (hasMeta) {
-                extraHeight += 36;
-                extraHeight += labelLines.length * 34;
-                extraHeight += notesLines.length * 28;
-                if (version) extraHeight += 42;
+                extraHeight += 36 + labelLines.length * 34 + notesLines.length * 28;
             }
 
             const cardHeight = qrSize + padding * 2 + extraHeight;
@@ -767,22 +937,19 @@
             out.height = cardHeight;
             const ctx = out.getContext('2d');
 
-            // Fondo blanco limpio
             ctx.fillStyle = '#ffffff';
             ctx.fillRect(0, 0, cardWidth, cardHeight);
 
-            // Borde decorativo del tema
-            ctx.strokeStyle = currentThemeColor;
-            ctx.lineWidth = 10;
-            ctx.strokeRect(5, 5, cardWidth - 10, cardHeight - 10);
+            if (currentFrame === 'accent') {
+                ctx.strokeStyle = currentAccent;
+                ctx.lineWidth = 10;
+                ctx.strokeRect(5, 5, cardWidth - 10, cardHeight - 10);
+            }
 
-            // Dibujar QR nítido sin desenfoque
             ctx.imageSmoothingEnabled = false;
-            const qrSource = sourceCanvas || sourceImg;
-            ctx.drawImage(qrSource, padding, padding, qrSize, qrSize);
+            ctx.drawImage(sourceCanvas || sourceImg, padding, padding, qrSize, qrSize);
             ctx.imageSmoothingEnabled = true;
 
-            // Dibujar metadatos si existen
             if (hasMeta) {
                 let y = padding + qrSize + 24;
                 ctx.strokeStyle = '#cbd5e1';
@@ -812,17 +979,11 @@
                         y += 28;
                     }
                 }
-
-                if (version) {
-                    ctx.fillStyle = '#334155';
-                    ctx.font = 'bold 18px monospace';
-                    ctx.fillText(version, cardWidth / 2, y + 10);
-                }
             }
 
             out.toBlob((blob) => {
                 if (!blob) {
-                    showError('No se pudo generar el archivo PNG.');
+                    showError('No se pudo exportar la imagen PNG.');
                     return;
                 }
                 const blobUrl = URL.createObjectURL(blob);
@@ -838,31 +999,30 @@
 
         function clearAll() {
             document.getElementById('urlInput').value = '';
+            document.getElementById('wifiSsid').value = '';
+            document.getElementById('wifiPass').value = '';
             document.getElementById('labelInput').value = '';
-            document.getElementById('versionInput').value = '';
             document.getElementById('notesInput').value = '';
             document.getElementById('qrcode').innerHTML = '';
-            document.getElementById('qrPreviewArea').classList.remove('visible');
-            lastGeneratedText = '';
+            updateQRMeta();
             showError('');
-            document.getElementById('urlInput').focus();
         }
 
-        ['urlInput', 'labelInput', 'versionInput', 'notesInput'].forEach((id) => {
+        // Vista previa en vivo al escribir
+        ['urlInput', 'wifiSsid', 'wifiPass'].forEach((id) => {
             const el = document.getElementById(id);
+            el.addEventListener('input', () => generateQR(true));
             el.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') generateQR();
+                if (e.key === 'Enter') generateQR(false);
             });
-            if (id !== 'urlInput') {
-                el.addEventListener('input', updateQRMeta);
-            }
         });
 
-        function updateDateTime() {
-            document.getElementById('currentDateTime').textContent = new Date().toLocaleString();
-        }
-        setInterval(updateDateTime, 1000);
-        updateDateTime();
+        ['labelInput', 'notesInput'].forEach((id) => {
+            document.getElementById(id).addEventListener('input', updateQRMeta);
+        });
+
+        // Generar QR inicial de ejemplo al cargar
+        window.addEventListener('DOMContentLoaded', () => generateQR(true));
     </script>
 </body>
 </html>
